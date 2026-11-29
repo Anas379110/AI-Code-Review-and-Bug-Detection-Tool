@@ -1,8 +1,7 @@
 # AI-Powered Code Review & Bug Detection Tool
 **AI-Powered Code Review & Bug Detection Tool** · Classification: Software Engineering
 
-> This project is for a specific company/client, and the source code is not published.
-> Private client work — the source code is not public.
+> The source code is not published in this repository.
 
 ## Overview
 A ML model that detects code issues and bugs in GitHub pull requests.
