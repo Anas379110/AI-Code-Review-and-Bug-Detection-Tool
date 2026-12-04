@@ -14,6 +14,9 @@ from .engine import analyze_code
 
 MAX_CODE_CHARS = 200_000
 
+# extensions the engine can actually analyze; other files are skipped in PR reviews
+_SUPPORTED_EXTENSIONS = (".py", ".pyw", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx")
+
 app = FastAPI(title="AI Code Review & Bug Detection Tool", version="1.0.0")
 
 _STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
@@ -52,6 +55,13 @@ def create_github_review(body: PRReviewRequest):
         files = github_client.fetch_pr_files(owner, repo, number)
     except github_client.GitHubError as exc:
         raise HTTPException(status_code=502, detail=str(exc))
+
+    files = [f for f in files if f["filename"].lower().endswith(_SUPPORTED_EXTENSIONS)]
+    if not files:
+        raise HTTPException(
+            status_code=422,
+            detail="This pull request contains no Python or JavaScript/TypeScript files to review.",
+        )
 
     file_reports = []
     total_findings = 0
