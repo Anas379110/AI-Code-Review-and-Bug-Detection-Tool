@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Code Review &amp; Bug Detection</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <h1>AI Code Review &amp; Bug Detection</h1>
+  <p class="tagline">Static analysis for Python and JavaScript/TypeScript: security, bugs, style and secrets, with a quality score per review.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="tabs">
+      <button id="tab-code" class="tab active" type="button">Paste code</button>
+      <button id="tab-pr" class="tab" type="button">GitHub pull request</button>
+    </div>
+
+    <form id="form-code">
+      <label for="filename">File name (optional, used for language detection)</label>
+      <input id="filename" type="text" placeholder="app.py or widget.js">
+      <label for="code">Source code</label>
+      <textarea id="code" rows="12" placeholder="Paste the code to review here" required></textarea>
+      <button type="submit" class="primary">Run review</button>
+    </form>
+
+    <form id="form-pr" class="hidden">
+      <label for="pr-url">Public GitHub pull request URL</label>
+      <input id="pr-url" type="url" placeholder="https://github.com/owner/repo/pull/123" required>
+      <button type="submit" class="primary">Review pull request</button>
+    </form>
+
+    <p id="status" role="status"></p>
+  </section>
+
+  <section id="result" class="panel hidden">
+    <div class="score-row">
+      <div class="score-box">
+        <span id="score-value" class="score-value">–</span>
+        <span id="score-grade" class="score-grade">–</span>
+      </div>
+      <div class="score-meta">
+        <h2 id="result-target">Review</h2>
+        <p id="result-summary"></p>
+        <div id="severity-bars" class="severity-bars"></div>
+      </div>
+    </div>
+    <div class="filters">
+      <button class="filter active" data-sev="all" type="button">All</button>
+      <button class="filter" data-sev="critical" type="button">Critical</button>
+      <button class="filter" data-sev="high" type="button">High</button>
+      <button class="filter" data-sev="medium" type="button">Medium</button>
+      <button class="filter" data-sev="low" type="button">Low</button>
+    </div>
+    <table id="findings-table">
+      <thead>
+        <tr><th>Severity</th><th>Rule</th><th>Line</th><th>Finding</th><th>Suggested fix</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Review history</h2>
+    <div id="metrics" class="metrics"></div>
+    <ul id="history" class="history"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Deterministic rule engine (AST + pattern analysis). No uploaded code leaves this service.</p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run test suite
+        run: pytest -q
+
+  docker-smoke:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t aicr .
+      - name: Run container and smoke test
+        run: |
+          docker run -d --name aicr -p 8000:8000 aicr
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8000/api/health > /tmp/health.json; then break; fi
+            sleep 2
+          done
+          cat /tmp/health.json
+          grep -q '"ok"' /tmp/health.json
+          curl -sf -X POST http://127.0.0.1:8000/api/reviews \
+            -H 'Content-Type: application/json' \
+            -d '{"code":"value = eval(user_input)\n","filename":"app.py"}' > /tmp/review.json
+          cat /tmp/review.json
+          grep -q '"PY001"' /tmp/review.json
+          curl -sf http://127.0.0.1:8000/ | grep -q "AI Code Review"
+          docker logs aicr --tail 20

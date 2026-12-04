@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DB_PATH: /data/reviews.db
+      # Optional integrations (unset = anonymous/local-only):
+      # GITHUB_TOKEN: raises the GitHub API rate limit for PR reviews
+      # GEMINI_API_KEY: reserved for the optional AI-assisted explanations (future development)
+    volumes:
+      - reviews-data:/data
+    restart: unless-stopped
+
+volumes:
+  reviews-data:
