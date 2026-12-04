@@ -85,7 +85,10 @@ th { color: var(--muted); font-weight: 600; }
 .badge {
   display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px;
   font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #0b1220;
+  white-space: nowrap;
 }
+#findings-table td.rule { white-space: nowrap; }
+.fix-line { display: none; }
 .badge.critical { background: var(--critical); }
 .badge.high { background: var(--high); }
 .badge.medium { background: var(--medium); }
@@ -111,6 +114,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 1r
   table { font-size: 0.8rem; }
   td { overflow-wrap: anywhere; }
   th:nth-child(5), td:nth-child(5) { display: none; }
+  .fix-line { display: block; margin-top: 0.35rem; color: var(--muted); font-size: 0.78rem; overflow-wrap: anywhere; }
   .history li { flex-direction: column; gap: 0.15rem; }
   .history .meta { white-space: normal; }
 }

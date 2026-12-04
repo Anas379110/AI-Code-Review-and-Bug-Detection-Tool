@@ -105,8 +105,9 @@ function renderFindings() {
     const where = f.file ? `${f.file}:${f.line}` : f.line;
     tr.innerHTML =
       `<td><span class="badge ${f.severity}">${f.severity}</span></td>` +
-      `<td>${f.rule_id}</td><td>${where}</td>` +
-      `<td>${escapeHTML(f.message)}</td><td>${escapeHTML(f.suggestion)}</td>`;
+      `<td class="rule">${f.rule_id}</td><td>${where}</td>` +
+      `<td>${escapeHTML(f.message)}<div class="fix-line">Fix: ${escapeHTML(f.suggestion)}</div></td>` +
+      `<td>${escapeHTML(f.suggestion)}</td>`;
     tbody.appendChild(tr);
   }
 }
