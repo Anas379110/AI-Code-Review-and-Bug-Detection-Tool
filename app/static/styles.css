@@ -99,7 +99,7 @@ th { color: var(--muted); font-weight: 600; }
   padding: 0.5rem 0.8rem; font-size: 0.9rem; cursor: pointer;
 }
 .history li:hover { border-color: var(--accent); }
-.history .target { word-break: break-all; }
+.history .target { overflow-wrap: anywhere; }
 .history .meta { color: var(--muted); white-space: nowrap; }
 footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 1rem; }
 @media (max-width: 640px) {
@@ -107,6 +107,10 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 1r
   main { padding: 0.75rem 0.75rem 2rem; }
   .panel { padding: 1rem; }
   .score-row { gap: 1rem; }
+  #findings-table { display: block; overflow-x: auto; }
   table { font-size: 0.8rem; }
+  td { overflow-wrap: anywhere; }
   th:nth-child(5), td:nth-child(5) { display: none; }
+  .history li { flex-direction: column; gap: 0.15rem; }
+  .history .meta { white-space: normal; }
 }
